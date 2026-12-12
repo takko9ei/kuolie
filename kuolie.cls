@@ -150,20 +150,8 @@
       }
   }
 
-% A regular family-name lookup, with real Light/Regular/Bold faces.
-\cs_new_protected:Npn \kuolie_cjk_family:nn #1#2
-  {
-    \setCJKmainfont{#1}[
-      UprightFont = *~Regular,
-      BoldFont    = *~Bold,
-      FontFace    = {l}{n}{Font = *~Light},
-    ]
-    \setCJKsansfont{#1}[ UprightFont = *~Regular, BoldFont = *~Bold ]
-    \tl_set:Nn \l_kuolie_cjkfont_label_tl {#2}
-  }
-
-% Families that may or may not ship a separate Light face. The body text style
-% asks for \fontseries{l}, so that face must always resolve to something.
+% Let fontspec select the regular and bold faces from the family. The body text
+% asks for \fontseries{l}; some system font packages ship only Regular and Bold.
 \cs_new_protected:Npn \kuolie_cjk_plain:nn #1#2
   {
     \IfFontExistsTF { #1~Light }
@@ -181,13 +169,13 @@
 \cs_new_protected:Npn \kuolie_cjk_auto:
   {
     \IfFontExistsTF { Noto~Sans~CJK~SC }
-      { \kuolie_cjk_family:nn { Noto~Sans~CJK~SC } { Noto~Sans~CJK~SC } }
+      { \kuolie_cjk_plain:nn { Noto~Sans~CJK~SC } { Noto~Sans~CJK~SC } }
       {
         \IfFontExistsTF { Source~Han~Sans~SC }
-          { \kuolie_cjk_family:nn { Source~Han~Sans~SC } { Source~Han~Sans~SC } }
+          { \kuolie_cjk_plain:nn { Source~Han~Sans~SC } { Source~Han~Sans~SC } }
           {
             \IfFontExistsTF { Noto~Sans~SC }
-              { \kuolie_cjk_family:nn { Noto~Sans~SC } { Noto~Sans~SC } }
+              { \kuolie_cjk_plain:nn { Noto~Sans~SC } { Noto~Sans~SC } }
               {
                 \IfFontExistsTF { PingFang~SC }
                   { \kuolie_cjk_plain:nn { PingFang~SC } { PingFang~SC~(macOS) } }
@@ -212,9 +200,9 @@
       {
         { auto      } { \kuolie_cjk_auto: }
         { fandol    } { \kuolie_cjk_fandol: }
-        { noto      } { \kuolie_cjk_family:nn { Noto~Sans~CJK~SC }   { Noto~Sans~CJK~SC } }
-        { sourcehan } { \kuolie_cjk_family:nn { Source~Han~Sans~SC } { Source~Han~Sans~SC } }
-        { notosc    } { \kuolie_cjk_family:nn { Noto~Sans~SC }       { Noto~Sans~SC } }
+        { noto      } { \kuolie_cjk_plain:nn { Noto~Sans~CJK~SC }   { Noto~Sans~CJK~SC } }
+        { sourcehan } { \kuolie_cjk_plain:nn { Source~Han~Sans~SC } { Source~Han~Sans~SC } }
+        { notosc    } { \kuolie_cjk_plain:nn { Noto~Sans~SC }       { Noto~Sans~SC } }
         { macos     } { \kuolie_cjk_plain:nn  { PingFang~SC }        { PingFang~SC } }
         { windows   } { \kuolie_cjk_plain:nn  { Microsoft~YaHei }    { Microsoft~YaHei } }
       }
