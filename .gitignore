@@ -17,3 +17,7 @@
 
 # macOS
 .DS_Store
+
+# Local agent settings (machine-specific paths/permissions)
+.claude/settings.json
+.claude/settings.local.json
